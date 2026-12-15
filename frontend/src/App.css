@@ -1,0 +1,31 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #f4f7fb;
+  font-family: Arial, sans-serif;
+  color: #1e293b;
+}
+
+.app h1 {
+  font-size: 42px;
+  margin-bottom: 5px;
+}
+
+.app p {
+  color: #64748b;
+}
+
+.status-card {
+  background: white;
+  padding: 25px 40px;
+  margin-top: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.status-card h2 {
+  margin-top: 0;
+}
