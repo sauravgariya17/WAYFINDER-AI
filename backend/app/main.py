@@ -2,7 +2,7 @@ from fastapi import FastAPI, Depends
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from fastapi.middleware.cors import CORSMiddleware
-
+from app.routers.auth import router as auth_router
 from app.core.database import get_db
 
 
@@ -11,6 +11,8 @@ app = FastAPI(
     description="Intelligent AI-powered travel companion",
     version="1.0.0"
 )
+
+app.include_router(auth_router)
 
 app.add_middleware(
     CORSMiddleware,
