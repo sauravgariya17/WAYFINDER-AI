@@ -1,4 +1,5 @@
 from pathlib import Path
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -38,6 +39,15 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
     )
+
+    @model_validator(mode="after")
+    def validate_production_settings(self):
+        if self.environment.lower() == "production":
+            if len(self.jwt_secret_key) < 32:
+                raise ValueError("JWT_SECRET_KEY must contain at least 32 characters in production")
+            if not self.cors_origin_list or "*" in self.cors_origin_list:
+                raise ValueError("CORS_ORIGINS must list explicit frontend origins in production")
+        return self
 
     @property
     def cors_origin_list(self) -> list[str]:

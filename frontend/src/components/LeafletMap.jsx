@@ -46,11 +46,17 @@ export function LeafletMap({ markers = [], routeGeometry = [], center = [22.9734
       const pos = [m.latitude, m.longitude];
       boundsPoints.push(pos);
       const marker = L.marker(pos, { icon: defaultIcon });
-      marker.bindPopup(
-        `<strong>${idx + 1}. ${m.name || "Stop"}</strong>${
-          m.subtitle ? `<br/><span style="color:#526071">${m.subtitle}</span>` : ""
-        }`
-      );
+      const popup = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = `${idx + 1}. ${m.name || "Stop"}`;
+      popup.append(title);
+      if (m.subtitle) {
+        const subtitle = document.createElement("span");
+        subtitle.style.color = "#526071";
+        subtitle.textContent = m.subtitle;
+        popup.append(document.createElement("br"), subtitle);
+      }
+      marker.bindPopup(popup);
       marker.addTo(group);
     });
 
