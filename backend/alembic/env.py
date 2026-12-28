@@ -1,9 +1,10 @@
+
 from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy import create_engine, pool
 
-import app.models  # noqa: F401 - register all ORM models on Base.metadata
+import app.models  # noqa: F401
 from app.core.config import settings
 from app.core.database import Base
 
@@ -15,10 +16,13 @@ if config.config_file_name is not None:
 target_metadata = Base.metadata
 
 
+def migration_database_url() -> str:
+    return settings.migration_database_url or settings.database_url
+
+
 def run_migrations_offline() -> None:
-    url = settings.database_url
     context.configure(
-        url=url,
+        url=migration_database_url(),
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
@@ -31,8 +35,9 @@ def run_migrations_offline() -> None:
 
 def run_migrations_online() -> None:
     connectable = create_engine(
-        settings.database_url,
+        migration_database_url(),
         poolclass=pool.NullPool,
+        pool_pre_ping=True,
     )
 
     with connectable.connect() as connection:
@@ -44,6 +49,8 @@ def run_migrations_online() -> None:
 
         with context.begin_transaction():
             context.run_migrations()
+
+    connectable.dispose()
 
 
 if context.is_offline_mode():

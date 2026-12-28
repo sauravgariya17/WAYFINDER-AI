@@ -1,7 +1,7 @@
 from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, Numeric, String, Text
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, Numeric, String, Text, false, true
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
 
@@ -24,9 +24,9 @@ class Destination(Base):
     best_season: Mapped[str | None] = mapped_column(String(100), nullable=True)
     opening_hours: Mapped[str | None] = mapped_column(String(150), nullable=True)
     image_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
-    is_featured: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", nullable=False, index=True)
-    is_hidden_gem: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", nullable=False, index=True)
-    is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default="1", nullable=False, index=True)
+    is_featured: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false(), nullable=False, index=True)
+    is_hidden_gem: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false(), nullable=False, index=True)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true(), nullable=False, index=True)
     city_id: Mapped[int] = mapped_column(ForeignKey("cities.id"), nullable=False, index=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
@@ -60,7 +60,7 @@ class DestinationImage(Base):
     )
     image_url: Mapped[str] = mapped_column(String(500), nullable=False)
     caption: Mapped[str | None] = mapped_column(String(255), nullable=True)
-    is_primary: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", nullable=False)
+    is_primary: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false(), nullable=False)
     display_order: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),

@@ -10,8 +10,8 @@
 - Routers: `auth.py`, `countries.py`, `states.py`, `cities.py`, `destinations.py`, `trips.py`, `budget.py`, `ai.py`, `explore.py`, `social.py`, `collaboration.py`, `journal.py`, `admin.py`
 - Data & Migrations:
   - `alembic/env.py` (fixed full model registration)
-  - `alembic/versions/23c21de1aab8_enhance_auth_and_destination_schema.py` (applied to MySQL)
-  - `alembic/versions/af41c50ed26d_add_trips_itinerary_budget_social_.py` (applied to MySQL)
+  - `alembic/versions/23c21de1aab8_enhance_auth_and_destination_schema.py` (applied to the former MySQL development database)
+  - `alembic/versions/af41c50ed26d_add_trips_itinerary_budget_social_.py` (applied to the former MySQL development database)
   - `app/seed.py` (idempotent India seed: 10 states, 19 cities, 36 destinations)
 - Dependency added: `python-multipart` (`requirements.txt` updated)
 - Tests: `conftest.py`, `test_auth.py`, `test_destinations.py`, `test_platform.py`

@@ -131,7 +131,7 @@ export default function LandingPage() {
                 Platform Status
               </span>
               <span className="badge" style={{ background: health?.status === "healthy" ? "rgba(16,185,129,0.25)" : "rgba(248,113,113,0.25)", color: "#fff" }}>
-                <CheckCircle2 size={12} /> {health?.status === "healthy" ? "API & MySQL Connected" : "Connecting..."}
+                <CheckCircle2 size={12} /> {health?.status === "healthy" ? "API & Database Connected" : "Connecting..."}
               </span>
             </div>
             <div style={{ borderTop: "1px solid rgba(255,255,255,0.15)", paddingTop: 14, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
@@ -153,7 +153,7 @@ export default function LandingPage() {
               </div>
             </div>
             <div className="flex items-center gap-2 text-xs" style={{ opacity: 0.85, paddingTop: 6 }}>
-              <ShieldCheck size={14} /> Built with FastAPI, SQLAlchemy 2.x, MySQL & React 19
+              <ShieldCheck size={14} /> Built with FastAPI, PostgreSQL, SQLAlchemy 2.x & React 19
             </div>
           </div>
         </div>
@@ -185,7 +185,7 @@ export default function LandingPage() {
             <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
               <div>
                 <h2 style={{ fontSize: "1.8rem", fontWeight: 800 }}>Featured Destinations</h2>
-                <p className="text-muted text-sm mt-2">Loaded live from the WAYFINDER AI MySQL catalog.</p>
+                <p className="text-muted text-sm mt-2">Loaded live from the WAYFINDER AI destination catalog.</p>
               </div>
               <Link to="/explore" className="btn btn-outline btn-sm">
                 View All <ArrowRight size={14} />
@@ -201,7 +201,7 @@ export default function LandingPage() {
       )}
 
       <footer style={{ marginTop: "auto", padding: "32px 24px", textAlign: "center", color: "var(--ink-soft)", fontSize: "0.86rem" }}>
-        WAYFINDER AI — Intelligent Travel Planning Platform • Built with FastAPI, MySQL, React & Vite
+        WAYFINDER AI — Intelligent Travel Planning Platform • Built with FastAPI, PostgreSQL, React & Vite
       </footer>
     </div>
   );

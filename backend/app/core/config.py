@@ -7,6 +7,7 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 
 class Settings(BaseSettings):
     database_url: str
+    migration_database_url: str | None = None
 
     jwt_secret_key: str
     jwt_algorithm: str = "HS256"

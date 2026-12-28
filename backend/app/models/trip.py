@@ -11,6 +11,8 @@ from sqlalchemy import (
     Numeric,
     String,
     Text,
+    false,
+    true,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
@@ -61,8 +63,8 @@ class Trip(Base):
         nullable=False,
         index=True,
     )
-    is_public: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", nullable=False)
-    is_saved: Mapped[bool] = mapped_column(Boolean, default=True, server_default="1", nullable=False)
+    is_public: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false(), nullable=False)
+    is_saved: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true(), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),

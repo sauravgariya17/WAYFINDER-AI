@@ -9,7 +9,6 @@ from typing import Sequence, Union
 
 from alembic import op
 import sqlalchemy as sa
-from sqlalchemy.dialects import mysql
 
 # revision identifiers, used by Alembic.
 revision: str = '23c21de1aab8'
@@ -57,7 +56,7 @@ def upgrade() -> None:
     sa.Column('destination_id', sa.Integer(), nullable=False),
     sa.Column('image_url', sa.String(length=500), nullable=False),
     sa.Column('caption', sa.String(length=255), nullable=True),
-    sa.Column('is_primary', sa.Boolean(), server_default='0', nullable=False),
+    sa.Column('is_primary', sa.Boolean(), server_default=sa.false(), nullable=False),
     sa.Column('display_order', sa.Integer(), server_default='0', nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.ForeignKeyConstraint(['destination_id'], ['destinations.id'], ondelete='CASCADE'),
@@ -68,25 +67,25 @@ def upgrade() -> None:
     op.add_column('cities', sa.Column('latitude', sa.Float(), nullable=True))
     op.add_column('cities', sa.Column('longitude', sa.Float(), nullable=True))
     op.add_column('cities', sa.Column('image_url', sa.String(length=500), nullable=True))
-    op.add_column('cities', sa.Column('is_popular', sa.Boolean(), server_default='0', nullable=False))
+    op.add_column('cities', sa.Column('is_popular', sa.Boolean(), server_default=sa.false(), nullable=False))
     op.create_index(op.f('ix_cities_name'), 'cities', ['name'], unique=False)
     op.create_index(op.f('ix_cities_state_id'), 'cities', ['state_id'], unique=False)
     op.create_unique_constraint('uq_city_state_name', 'cities', ['state_id', 'name'])
     op.add_column('countries', sa.Column('description', sa.Text(), nullable=True))
     op.add_column('countries', sa.Column('currency_code', sa.String(length=3), server_default='INR', nullable=False))
     op.add_column('countries', sa.Column('continent', sa.String(length=50), nullable=True))
-    op.add_column('countries', sa.Column('is_active', sa.Boolean(), server_default='1', nullable=False))
+    op.add_column('countries', sa.Column('is_active', sa.Boolean(), server_default=sa.true(), nullable=False))
     op.add_column('destinations', sa.Column('currency_code', sa.String(length=3), server_default='INR', nullable=False))
     op.add_column('destinations', sa.Column('estimated_duration_minutes', sa.Integer(), nullable=True))
     op.add_column('destinations', sa.Column('best_season', sa.String(length=100), nullable=True))
     op.add_column('destinations', sa.Column('opening_hours', sa.String(length=150), nullable=True))
     op.add_column('destinations', sa.Column('image_url', sa.String(length=500), nullable=True))
-    op.add_column('destinations', sa.Column('is_featured', sa.Boolean(), server_default='0', nullable=False))
-    op.add_column('destinations', sa.Column('is_hidden_gem', sa.Boolean(), server_default='0', nullable=False))
+    op.add_column('destinations', sa.Column('is_featured', sa.Boolean(), server_default=sa.false(), nullable=False))
+    op.add_column('destinations', sa.Column('is_hidden_gem', sa.Boolean(), server_default=sa.false(), nullable=False))
     op.add_column('destinations', sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False))
     op.add_column('destinations', sa.Column('updated_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False))
     op.alter_column('destinations', 'entry_fee',
-               existing_type=mysql.FLOAT(),
+               existing_type=sa.Float(),
                type_=sa.Numeric(precision=10, scale=2),
                existing_nullable=True)
     op.create_index(op.f('ix_destinations_category'), 'destinations', ['category'], unique=False)
@@ -129,7 +128,7 @@ def downgrade() -> None:
     op.drop_index(op.f('ix_destinations_category'), table_name='destinations')
     op.alter_column('destinations', 'entry_fee',
                existing_type=sa.Numeric(precision=10, scale=2),
-               type_=mysql.FLOAT(),
+               type_=sa.Float(),
                existing_nullable=True)
     op.drop_column('destinations', 'updated_at')
     op.drop_column('destinations', 'created_at')

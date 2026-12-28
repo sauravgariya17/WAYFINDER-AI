@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from decimal import Decimal
 
-from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Numeric, String, Text
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Numeric, String, Text, false
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
 
@@ -33,7 +33,7 @@ class Expense(Base):
     )
     expense_date: Mapped[date] = mapped_column(Date, nullable=False, index=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
-    split_equally: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", nullable=False)
+    split_equally: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false(), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
@@ -70,7 +70,7 @@ class ExpenseSplit(Base):
         index=True,
     )
     share_amount: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
-    is_settled: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", nullable=False)
+    is_settled: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false(), nullable=False)
 
     expense = relationship("Expense", back_populates="splits")
     user = relationship("User")

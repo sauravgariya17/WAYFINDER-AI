@@ -48,7 +48,7 @@
 ## Current Test & Build Results
 - **Backend pytest (`backend/app/tests`):** **18 passed, 1 warning** (isolated in-memory SQLite)
 - **Frontend Vite build (`npm run build`):** **Succeeded in 2.59s** (0 errors)
-- **Database (MySQL):** Alembic at head `af41c50ed26d`; existing user & India rows preserved; `states=10`, `cities=19`, `destinations=36`
+- **Former local database:** MySQL held existing user and India seed rows. Those rows have not been migrated to Neon; PostgreSQL migration status must be verified against the configured Neon database.
 
 ## Pending Optional Enhancements & Verification
 - Add real `GEMINI_API_KEY` or `OPENAI_API_KEY` in `backend/.env` to enable live generative LLM output (currently runs honest catalog-grounded smart planner/assistant).

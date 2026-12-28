@@ -9,14 +9,14 @@ React + Vite Frontend (SPA)
         ▼
 FastAPI Backend (backend/app/)
   ├── core/        config, database, security, dependencies, exceptions, rate_limit
-  ├── models/      SQLAlchemy 2.x ORM models (MySQL in prod/dev, SQLite in tests)
+  ├── models/      SQLAlchemy 2.x ORM models (PostgreSQL in prod/dev, SQLite in tests)
   ├── schemas/     Pydantic v2 request/response & AI structured output schemas
   ├── services/    Business logic, AI provider, weather, routing, uploads
   ├── routers/     REST API route handlers
   └── tests/       Pytest + FastAPI TestClient suite (isolated SQLite DB)
         │
         ▼
-MySQL Database (managed via Alembic migrations)
+Neon PostgreSQL Database (managed via Alembic migrations)
 ```
 
 ## Planned Database Schema
@@ -35,4 +35,4 @@ MySQL Database (managed via Alembic migrations)
 4. **AI Provider Abstraction:** `services/ai_service.py` defines a pluggable provider layer supporting Gemini/OpenAI API keys via `.env` plus strict Pydantic validation of structured JSON outputs and honest, clearly-labeled rule-based fallback when no external LLM key is configured.
 5. **Maps & Weather:** Supports open-source Leaflet + OpenStreetMap + OSRM routing and Open-Meteo weather out of the box (free, no secret keys required) alongside optional Google Maps / Mapbox / OpenWeather providers via environment variables.
 6. **File Uploads:** Travel journal photos validated by MIME type, magic bytes, and size limit, stored outside public code paths with UUID filenames and served through an authenticated endpoint.
-7. **Migrations:** Every schema change uses Alembic migrations; existing data is never dropped or wiped.
+7. **Migrations:** Every schema change uses Alembic migrations; existing data is never dropped or wiped. The application connects to PostgreSQL with psycopg and supports Neon SSL URLs.
