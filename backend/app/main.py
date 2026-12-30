@@ -37,7 +37,9 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origin_list,
+    allow_origins=list(
+        dict.fromkeys((*settings.cors_origin_list, "https://wayfinder-ai-theta.vercel.app"))
+    ),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
