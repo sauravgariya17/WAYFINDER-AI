@@ -2,6 +2,73 @@ import { useEffect, useState } from "react";
 import { CloudRain, CloudSun, Droplets, Wind } from "lucide-react";
 import { api } from "../services/api";
 
+const WMO_CONDITIONS = {
+  0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
+  45: "Foggy", 48: "Depositing rime fog", 51: "Light drizzle",
+  53: "Moderate drizzle", 55: "Dense drizzle", 61: "Slight rain",
+  63: "Moderate rain", 65: "Heavy rain", 71: "Slight snow",
+  73: "Moderate snow", 75: "Heavy snow", 80: "Rain showers",
+  81: "Moderate rain showers", 82: "Violent rain showers", 95: "Thunderstorm",
+};
+
+async function fetchOpenMeteoForecast(city) {
+  const params = new URLSearchParams({
+    latitude: String(city.latitude),
+    longitude: String(city.longitude),
+    current: "temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code",
+    daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+    forecast_days: "7",
+    timezone: "auto",
+  });
+  const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+  if (!response.ok) throw new Error(`Weather request failed (${response.status})`);
+  const data = await response.json();
+  const daily = data.daily || {};
+  const forecast = (daily.time || []).map((date, index) => {
+    const probability = daily.precipitation_probability_max?.[index] ?? null;
+    return {
+      date,
+      condition: WMO_CONDITIONS[daily.weather_code?.[index]] || "Variable conditions",
+      temp_max_c: daily.temperature_2m_max?.[index] ?? null,
+      temp_min_c: daily.temperature_2m_min?.[index] ?? null,
+      precipitation_probability: probability,
+      rain_alert: probability != null && probability >= 50,
+    };
+  });
+  const current = data.current || {};
+  const condition = WMO_CONDITIONS[current.weather_code] || "Variable conditions";
+  const rainAlert = Boolean(forecast[0]?.rain_alert) || /rain|drizzle|storm|shower/i.test(condition);
+  const temperature = current.temperature_2m;
+  const suggestions = rainAlert
+    ? ["High chance of rain — prioritize covered attractions.", "Carry an umbrella and waterproof bag cover."]
+    : temperature >= 35
+      ? ["Schedule outdoor sightseeing before 10:30 AM or after 4:30 PM.", "Stay hydrated and carry sunscreen."]
+      : temperature <= 10
+        ? ["Chilly weather — pack warm layers and comfortable boots."]
+        : ["Good conditions for outdoor sightseeing and walking tours."];
+
+  return {
+    available: true,
+    provider: "open_meteo",
+    data_type: "live_forecast",
+    location: `${city.name}, ${city.state_name || ""}`.replace(/, $/, ""),
+    latitude: city.latitude,
+    longitude: city.longitude,
+    current: {
+      temperature_c: temperature,
+      humidity_percent: current.relative_humidity_2m,
+      wind_kmh: current.wind_speed_10m,
+      condition,
+    },
+    forecast,
+    advisory: {
+      activity_mode: rainAlert ? "indoor_preferred" : temperature >= 35 ? "early_late_outdoor" : "outdoor",
+      rain_alert: rainAlert,
+      suggestions,
+    },
+  };
+}
+
 export default function WeatherPage() {
   const [cities, setCities] = useState([]);
   const [selectedCityId, setSelectedCityId] = useState("");
@@ -25,7 +92,9 @@ export default function WeatherPage() {
     if (!city) return;
     setLoading(true);
     api.weather({ latitude: city.latitude, longitude: city.longitude, location_name: `${city.name}, ${city.state_name || ""}` })
-      .then(setWeather)
+      .then(async (data) => {
+        setWeather(data.available ? data : await fetchOpenMeteoForecast(city));
+      })
       .catch(() => setWeather({ available: false, message: "Could not load weather right now." }))
       .finally(() => setLoading(false));
   }, [selectedCityId, cities]);
